@@ -65,16 +65,25 @@ The API process title in code is **AutoDW-Lite** (`main.py` / settings); the pro
 ### Prerequisites
 
 - **Python 3.10+** recommended (3.8 may work; match your environment)
-- **Node.js 20+** recommended for Vite 7
+- **Node.js 20.19+ or 22.12+** required by [Vite 7](https://v7.vite.dev/guide/migration#node-js-support)
 - A [Google AI Studio API key](https://aistudio.google.com/apikey) for Gemini
 
 ### Backend
 
-```bash
+**Windows (PowerShell)**
+
+```powershell
 cd backend
 python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**macOS / Linux**
+
+```bash
+cd backend
+python3 -m venv venv
+./venv/bin/python -m pip install -r requirements.txt
 ```
 
 Create `backend/.env`:
@@ -85,17 +94,29 @@ GEMINI_MODEL=gemini-2.5-flash
 GEMINI_TIMEOUT_SEC=45
 ```
 
+Start the backend from the `backend` directory:
+
+**Windows (PowerShell)**
+
+```powershell
+.\venv\Scripts\python.exe main.py
+```
+
+**macOS / Linux**
+
 ```bash
-python main.py
+./venv/bin/python main.py
 ```
 
 API: `http://localhost:8001`
+
+For a quick smoke check, open `http://localhost:8001/`. A running backend returns `{"message":"AutoDW-Lite Backend is running"}`. This checks that the server starts, not that Gemini credentials are valid.
 
 ### Frontend
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
